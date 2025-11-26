@@ -1,0 +1,11 @@
+{
+  "name": "nodejs-beginner-project",
+  "version": "1.0.0",
+  "description": "A beginner friendly Node.js project inspired by the official Node.js documentation.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}
