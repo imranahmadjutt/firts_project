@@ -1,1 +1,1 @@
-This is a sample text file used in the Node.js beginner project.
+This is a sample text file used in the Node.js first project.

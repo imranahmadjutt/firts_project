@@ -25,9 +25,11 @@ const server = http.createServer((req, res) => {
     res.write("404 - Page Not Found");
     res.end();
   }
+
 });
 
 // Start server
 server.listen(3000, () => {
+  
   console.log("Server running at http://localhost:3000/");
 });
