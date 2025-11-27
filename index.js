@@ -1,15 +1,21 @@
+// Import built-in modules
 const http = require("http");
 const fs = require("fs");
+
+// Import custom module
 const getMessage = require("./message");
 
-// Create a simple server
+// Create a simple HTTP server
 const server = http.createServer((req, res) => {
+
+  // Homepage route
   if (req.url === "/") {
     res.write("Welcome to the Node.js Beginner Project!\n\n");
     res.write(getMessage());
-    res.end();
+    return res.end();
   } 
-  
+
+  // File reading route
   else if (req.url === "/file") {
     fs.readFile("data.txt", "utf8", (err, data) => {
       if (err) {
@@ -17,19 +23,18 @@ const server = http.createServer((req, res) => {
       } else {
         res.write("File Content:\n\n" + data);
       }
-      res.end();
+      return res.end();
     });
   }
 
+  // Default route (404)
   else {
     res.write("404 - Page Not Found");
-    res.end();
+    return res.end();
   }
-
 });
 
-// Start server
+// Start the server
 server.listen(3000, () => {
-  
   console.log("Server running at http://localhost:3000/");
 });
